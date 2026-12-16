@@ -1,0 +1,33 @@
+# Environments & secrets
+.env
+.env.local
+.env.*.local
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Node / Next.js
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/dist/
+*.tsbuildinfo
+
+# Sensitive identity documents & approved templates (NEVER commit PII or restricted assets)
+*.pdf
+!docs/*.pdf
+assets/approved_templates/*
+!assets/approved_templates/README.md
+!assets/approved_templates/.gitkeep
+
+# Logs & temp files
+*.log
+tmp/
+temp/
