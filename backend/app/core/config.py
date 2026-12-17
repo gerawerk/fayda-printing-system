@@ -38,6 +38,16 @@ class Settings(BaseSettings):
         le=50,
         description="Maximum allowed PDF upload size in megabytes.",
     )
+    max_pdf_pages: int = Field(
+        default=10,
+        ge=1,
+        le=100,
+        description="Maximum allowed page count to guard against malformed/bomb PDFs.",
+    )
+    reject_scanned_pdf: bool = Field(
+        default=True,
+        description="Reject image-only scanned PDFs requiring OCR.",
+    )
 
     database_url: str = Field(
         default="postgresql+psycopg://fayda_app:change_me_in_production@localhost:5432/fayda_printing",
