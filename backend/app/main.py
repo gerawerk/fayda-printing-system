@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from app.api.audit import router as audit_router
 from app.api.dates import router as dates_router
 from app.api.documents import router as documents_router
 from app.api.health import router as health_router
@@ -34,6 +35,7 @@ def create_app() -> FastAPI:
     app.include_router(validation_router, prefix="/api/v1")
     app.include_router(dates_router, prefix="/api/v1")
     app.include_router(documents_router, prefix="/api/v1")
+    app.include_router(audit_router, prefix="/api/v1")
     app.include_router(printing_router, prefix="/api/v1")
     app.include_router(health_router)
     return app
