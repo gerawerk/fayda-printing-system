@@ -66,6 +66,24 @@ class Settings(BaseSettings):
         default="/app/assets/fonts",
         description="Directory containing Noto Sans Ethiopic and other approved fonts.",
     )
+    auth_required: bool = Field(
+        default=False,
+        description="Enforce API token authentication and RBAC (must be True in production).",
+    )
+    operator_api_key: str | None = Field(
+        default=None,
+        description="API key for operator role (set via environment, never hardcode).",
+    )
+    admin_api_key: str | None = Field(
+        default=None,
+        description="API key for admin/supervisor role (set via environment, never hardcode).",
+    )
+    rate_limit_per_minute: int = Field(
+        default=60,
+        ge=1,
+        le=10000,
+        description="Maximum requests per minute per client IP on protected endpoints.",
+    )
 
     @property
     def cors_origin_list(self) -> list[str]:
